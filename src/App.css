@@ -896,19 +896,20 @@ a {
 }
 
 /* ==================================
-   BIKE EDUCATION JOURNEY
+   INTERACTIVE BIKE EDUCATION JOURNEY
 ================================== */
 
 .bike-education {
   padding: 110px 7%;
   background: #0b0b10;
   overflow: hidden;
+  scroll-margin-top: 40px;
 }
 
 .bike-heading {
   text-align: center;
   max-width: 700px;
-  margin: 0 auto 100px;
+  margin: 0 auto 90px;
 }
 
 .bike-heading > span {
@@ -939,11 +940,10 @@ a {
   position: relative;
   max-width: 1100px;
   margin: auto;
-  padding-top: 100px;
 }
 
 .road {
-  height: 95px;
+  height: 100px;
   width: 100%;
   position: relative;
   background: #25252b;
@@ -969,61 +969,109 @@ a {
   );
 }
 
-/* MOVING BIKE */
+/* ROAD MILESTONES */
+
+.road-stop {
+  position: absolute;
+  top: 50%;
+  z-index: 3;
+  width: 38px;
+  height: 38px;
+  border: 2px solid #00d69a;
+  border-radius: 50%;
+  background: #10251f;
+  color: #00d69a;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.road-stop:hover,
+.road-stop.stop-active {
+  background: #00d69a;
+  color: #07140f;
+  box-shadow: 0 0 20px #00d69a80;
+}
+
+/* INTERACTIVE BIKE */
 
 .bike {
   position: absolute;
-  z-index: 5;
+  z-index: 6;
   top: 50%;
-  left: 0;
-  transform: translateY(-50%);
-  font-size: 48px;
-  animation: bikeRide 12s linear 5s forwards;
-  filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.5));
+  left: 16.6667%;
+  width: 75px;
+  height: 70px;
+  border: none;
+  background: transparent;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transform-origin: center;
+  transition:
+    left 1.1s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.45s ease;
+  filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.6));
 }
 
 .bike span {
   display: inline-block;
-  animation: bikeBounce 0.3s infinite alternate;
+  font-size: 48px;
+  animation: bikeBounce 0.35s ease-in-out infinite alternate;
+  transform-origin: center;
 }
 
-@keyframes bikeRide {
-  0% {
-    left: 0%;
-  }
+.bike:hover {
+  filter: drop-shadow(0 0 12px #00d69a);
+}
 
-  100% {
-    left: calc(100% - 55px);
-  }
+.bike:focus-visible {
+  outline: 2px solid #00d69a;
+  outline-offset: 4px;
+  border-radius: 10px;
 }
 
 @keyframes bikeBounce {
   from {
-    transform: translateY(-2px);
+    translate: 0 -2px;
   }
 
   to {
-    transform: translateY(2px);
+    translate: 0 2px;
   }
 }
 
-/* EDUCATION STOPS */
+/* EDUCATION CARDS */
 
 .education-stops {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 35px;
+  align-items: start;
 }
 
 .education-stop {
-  position: relative;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
+}
+
+.milestone-select {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
 }
 
 .stop-pin {
@@ -1038,39 +1086,68 @@ a {
   align-items: center;
   font-size: 12px;
   font-weight: 800;
-  z-index: 3;
-  box-shadow: 0 0 20px rgba(0, 214, 154, 0.25);
+  transition: 0.3s ease;
+}
+
+.milestone-hint {
+  color: #777783;
+  font-size: 10px;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.milestone-select:hover .milestone-hint {
+  opacity: 1;
+}
+
+.education-stop.is-current .stop-pin,
+.milestone-select:hover .stop-pin {
+  background: #00d69a;
+  color: #07140f;
+  box-shadow: 0 0 20px #00d69a60;
 }
 
 .education-info {
-  width: 90%;
-  margin-top: 20px;
+  width: 100%;
+  min-height: 230px;
+  margin-top: 12px;
   padding: 24px;
+  text-align: left;
   border: 1px solid #303039;
   background: #17171e;
   border-radius: 16px;
   opacity: 0;
+  visibility: hidden;
   transform: translateY(25px);
-  animation: revealStop 0.9s ease forwards;
+  cursor: pointer;
+  font-family: inherit;
+  color: inherit;
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease,
+    border-color 0.3s ease,
+    visibility 0.6s;
 }
 
-.stop-1 .education-info {
-  animation-delay: 7s;
+.education-stop.is-revealed .education-info {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
 }
 
-.stop-2 .education-info {
-  animation-delay: 11s;
+.education-stop.is-current .education-info {
+  border-color: #00d69a;
+  box-shadow: 0 0 25px #00d69a12;
 }
 
-.stop-3 .education-info {
-  animation-delay: 15s;
+.education-info:hover {
+  border-color: #00d69a;
+  transform: translateY(-4px);
 }
 
-@keyframes revealStop {
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.education-info:focus-visible {
+  outline: 2px solid #00d69a;
+  outline-offset: 3px;
 }
 
 .stop-year {
@@ -1095,6 +1172,7 @@ a {
 .education-info p {
   color: #9999a5;
   font-size: 13px;
+  margin-top: 6px;
 }
 
 .stop-score {
@@ -1116,10 +1194,44 @@ a {
   font-size: 22px;
 }
 
+/* JOURNEY CONTROLS */
+
+.journey-controls {
+  margin-top: 35px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  text-align: center;
+}
+
+.journey-controls p {
+  color: #a6aaa8;
+  font-size: 13px;
+}
+
+.journey-controls button {
+  padding: 11px 17px;
+  border: 1px solid #00d69a;
+  border-radius: 7px;
+  background: transparent;
+  color: #00d69a;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.journey-controls button:hover {
+  background: #00d69a;
+  color: #07140f;
+}
+
 /* FOOTER */
 
 .journey-message {
-  margin-top: 420px;
+  margin-top: 70px;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -1136,6 +1248,22 @@ a {
   font-size: 14px;
 }
 
+/* TABLET */
+
+@media (max-width: 850px) {
+  .education-stops {
+    gap: 12px;
+  }
+
+  .education-info {
+    padding: 18px;
+  }
+
+  .education-info h3 {
+    font-size: 21px;
+  }
+}
+
 /* MOBILE */
 
 @media (max-width: 700px) {
@@ -1144,27 +1272,44 @@ a {
   }
 
   .bike-heading {
-    margin-bottom: 65px;
+    margin-bottom: 60px;
   }
 
   .road-journey {
-    padding-top: 55px;
     overflow-x: auto;
+    overflow-y: hidden;
     padding-bottom: 15px;
+    scrollbar-color: #00d69a #202027;
+    scrollbar-width: thin;
   }
 
   .road {
     min-width: 650px;
-    height: 75px;
+    height: 80px;
+  }
+
+  .bike {
+    width: 65px;
+    height: 60px;
+  }
+
+  .bike span {
+    font-size: 40px;
+  }
+
+  .road-stop {
+    width: 34px;
+    height: 34px;
   }
 
   .education-stops {
     min-width: 650px;
+    gap: 14px;
   }
 
   .education-info {
+    min-height: 215px;
     padding: 16px;
-    width: 88%;
   }
 
   .education-info h3 {
@@ -1175,25 +1320,21 @@ a {
     font-size: 12px;
   }
 
-  .bike {
-    font-size: 38px;
-  }
-
   .journey-message {
-    margin-top: 420px;
+    margin-top: 50px;
     padding: 0 10px;
   }
 }
 
+/* ACCESSIBILITY */
+
 @media (prefers-reduced-motion: reduce) {
   .bike,
   .bike span,
-  .education-info {
-    animation: none;
-  }
-
-  .education-info {
-    opacity: 1;
-    transform: none;
+  .education-info,
+  .road-stop,
+  .stop-pin {
+    animation: none !important;
+    transition: none !important;
   }
 }

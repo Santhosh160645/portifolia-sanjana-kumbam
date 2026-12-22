@@ -30,7 +30,7 @@ function Hero() {
       <div className="hero-content">
         <div className="availability">
           <span className="status-dot"></span>
-          JAVA BACKEND DEVELOPER
+          FULL STACK DEVELOPER
         </div>
 
         <h1>

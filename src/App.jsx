@@ -72,7 +72,7 @@ function Hero() {
           <div className="circle-glow"></div>
           <div className="initials">SK<span>.</span></div>
           <div className="visual-caption">
-            JAVA BACKEND DEVELOPER
+            FULL STACK DEVELOPER
           </div>
           <div className="circle-line"></div>
           <span className="circle-tag">

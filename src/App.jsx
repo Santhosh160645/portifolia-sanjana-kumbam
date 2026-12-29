@@ -1,5 +1,5 @@
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import "./App.css";
 
 // NAVBAR
@@ -19,46 +19,148 @@ function Navbar() {
         <a href="#resume">Resume</a>
       </div>
 
-      <a href="mailto:" className="nav-button">
+      <a href="mailto:kumbamsanjana849@gmail.com" className="nav-button">
         Contact Me
       </a>
     </nav>
   );
 }
 
+// HERO
+function Hero() {
+  return (
+    <section className="hero-section" id="home">
+      <div className="hero-content">
+        <p className="hero-intro">HELLO, I'M</p>
+
+        <h1>
+          Sanjana <span>Kumbam.</span>
+        </h1>
+
+        <h2>Full Stack Developer</h2>
+
+        <p className="hero-description">
+          An Electronics and Communication Engineering graduate
+          passionate about full stack development, building
+          responsive web applications, and creating practical
+          software solutions.
+        </p>
+
+        <div className="hero-buttons">
+          <a href="#projects" className="hero-primary-btn">
+            Explore My Work
+          </a>
+
+          <a href="#resume" className="hero-secondary-btn">
+            View Resume
+          </a>
+        </div>
+
+        <div className="hero-availability">
+          <span></span>
+          Open to Opportunities
+        </div>
+      </div>
+
+      <div className="hero-visual">
+        <div className="hero-orbit orbit-one"></div>
+        <div className="hero-orbit orbit-two"></div>
+
+        <div className="hero-center">
+          <span>SK</span>
+        </div>
+
+        <div className="tech-card tech-java">Java</div>
+        <div className="tech-card tech-sql">SQL</div>
+        <div className="tech-card tech-react">React</div>
+        <div className="tech-card tech-node">Node.js</div>
+      </div>
+    </section>
+  );
+}
+
 // ABOUT
 function About() {
   return (
-    <section className="section about-section" id="about">
+    <section className="about-section" id="about">
       <div className="section-heading">
-        <p>GET TO KNOW ME</p>
-        <h2>About Me</h2>
+        <span>GET TO KNOW ME</span>
+        <h2>
+          About <span>Me.</span>
+        </h2>
       </div>
 
-      <div className="about-grid">
-        <div className="about-text">
-          <h3>Java Backend Developer</h3>
+      <div className="about-container">
+        <div className="about-content">
+          <span className="about-label">WHO I AM</span>
+
+          <h3>
+            Full Stack <span>Developer</span>
+          </h3>
 
           <p>
-            I'm Sanjana Kumbam, a Computer Science and Engineering graduate
-            interested in Java development, backend technologies, and
-            building practical applications.
+            I'm Sanjana Kumbam, an Electronics and Communication
+            Engineering graduate passionate about Full Stack
+            Development, backend technologies, and building
+            practical web applications.
           </p>
 
           <p>
-            I enjoy learning new technologies, improving my programming
-            skills, and working on projects that solve real-world problems.
+            I enjoy exploring new technologies, strengthening
+            my programming skills, and creating solutions
+            to real-world problems. I'm particularly interested
+            in working across frontend interfaces, backend
+            development, and database management.
           </p>
+
+          <div className="about-focus">
+            <span>Frontend Development</span>
+            <span>Backend Development</span>
+            <span>Database Management</span>
+          </div>
+
+          <div className="about-signature">
+            <span className="about-signature-line"></span>
+            <span>Learn. Build. Grow.</span>
+          </div>
         </div>
 
-        <div className="info-card">
-          <h3>Personal Details</h3>
+        <div className="about-details">
+          <div className="about-details-heading">
+            <div className="about-details-icon">
+              <span>SK</span>
+            </div>
 
-          <p><strong>Name:</strong> Sanjana Kumbam</p>
-          <p><strong>Degree:</strong> B.Tech - ECE</p>
-          <p><strong>College:</strong> TKR</p>
-          <p><strong>Graduation:</strong> 2021–2025</p>
-          <p><strong>Career Interest:</strong> Java Development</p>
+            <div>
+              <span className="about-label">PERSONAL INFORMATION</span>
+              <h3>Developer Profile</h3>
+            </div>
+          </div>
+
+          <div className="detail-item">
+            <span>Name</span>
+            <strong>Sanjana Kumbam</strong>
+          </div>
+
+          <div className="detail-item">
+            <span>Degree</span>
+            <strong>B.Tech – ECE</strong>
+          </div>
+
+          <div className="detail-item">
+            <span>College</span>
+            <strong>TKR</strong>
+          </div>
+
+          <div className="detail-item">
+            <span>Graduation</span>
+            <strong>2021–2025</strong>
+          </div>
+
+          <div className="detail-item">
+            <span>Career Interest</span>
+            <strong>Full Stack Development</strong>
+          </div>
         </div>
       </div>
     </section>
@@ -86,11 +188,22 @@ function Skills() {
     },
     {
       title: "Testing & Tools",
-      skills: ["Manual Testing", "Test Cases", "Debugging", "VS Code", "Eclipse"]
+      skills: [
+        "Manual Testing",
+        "Test Cases",
+        "Debugging",
+        "VS Code",
+        "Eclipse"
+      ]
     },
     {
       title: "Professional Skills",
-      skills: ["Problem Solving", "Communication", "Teamwork", "Learning"]
+      skills: [
+        "Problem Solving",
+        "Communication",
+        "Teamwork",
+        "Learning"
+      ]
     }
   ];
 
@@ -102,8 +215,8 @@ function Skills() {
       </div>
 
       <div className="skills-grid">
-        {skillGroups.map((group, index) => (
-          <div className="skill-card" key={index}>
+        {skillGroups.map((group) => (
+          <div className="skill-card" key={group.title}>
             <h3>{group.title}</h3>
 
             <div className="skill-tags">
@@ -127,31 +240,37 @@ function Projects() {
       category: "Java Backend Project",
       description:
         "A student management application designed to handle student registration, fee information, and student searches.",
-      technologies: ["Java Servlets", "JDBC", "Oracle SQL", "HTML", "CSS"]
+      technologies: [
+        "Java Servlets",
+        "JDBC",
+        "Oracle SQL",
+        "HTML",
+        "CSS"
+      ]
     },
     {
       number: "02",
       title: "Navigated.in",
       category: "Web Project",
       description:
-        "A web project included in my development portfolio.",
-      technologies: ["Web Development"]
+        "A responsive overseas education consultancy website developed using frontend technologies.",
+      technologies: ["HTML", "CSS", "JavaScript"]
     },
     {
       number: "03",
       title: "Coders Junction",
       category: "Development Project",
       description:
-        "A project showcasing my interest in programming and software development.",
-      technologies: ["Programming", "Web Development"]
+        "A collaborative development project involving programming modules, project workflows, and manual testing.",
+      technologies: ["Java", "Web Development", "Manual Testing"]
     },
     {
       number: "04",
       title: "Personal Developer Portfolio",
       category: "Portfolio Website",
       description:
-        "A personal portfolio website presenting my background, skills, projects, and an AI voice assistant.",
-      technologies: ["React.js", "JavaScript", "CSS", "Node.js"]
+        "A personal portfolio website showcasing technical skills, academic background, and development projects.",
+      technologies: ["React.js", "JavaScript", "CSS"]
     }
   ];
 
@@ -191,63 +310,197 @@ function Projects() {
   );
 }
 
-// EDUCATION
+// EDUCATION — INTERACTIVE BIKE JOURNEY
 function Education() {
+  const [activeIndex, setActiveIndex] = useState(0);
+
   const education = [
     {
-      level: "B.Tech",
-      course: "Electronics & Communication Engineering",
-      institution: "TKR",
-      duration: "2021–2025",
-      score: "67%"
+      level: "SSC",
+      course: "Secondary School Certificate",
+      institution: "ZP High School",
+      duration: "2019",
+      score: "80%",
+      description:
+        "The beginning of my academic journey. This stage built the foundation for my learning and future ambitions.",
+      short: "The Beginning",
+      location: "01"
     },
     {
       level: "Intermediate",
       course: "Physics, Chemistry & Mathematics",
       institution: "TSMS Junior College",
       duration: "2019–2021",
-      score: "77%"
+      score: "77%",
+      description:
+        "A step forward in my academic journey, strengthening my analytical thinking and problem-solving foundation.",
+      short: "Building Knowledge",
+      location: "02"
     },
     {
-      level: "SSC",
-      course: "Secondary School Certificate",
-      institution: "ZP High School",
-      duration: "2019",
-      score: "80%"
+      level: "B.Tech",
+      course: "Electronics & Communication Engineering",
+      institution: "TKR",
+      duration: "2021–2025",
+      score: "67%",
+      description:
+        "My engineering journey helped me develop technical knowledge, explore software development, and work on practical projects.",
+      short: "The Destination",
+      location: "03"
     }
   ];
 
+  const activeEducation = education[activeIndex];
+  const positions = [8, 50, 92];
+
+  const goPrevious = () => {
+    setActiveIndex((current) => Math.max(0, current - 1));
+  };
+
+  const goNext = () => {
+    setActiveIndex((current) =>
+      Math.min(education.length - 1, current + 1)
+    );
+  };
+
   return (
-    <section className="section education-section" id="education">
-      <div className="section-heading">
-        <p>MY ACADEMIC JOURNEY</p>
-        <h2>Education</h2>
+    <section className="bike-education" id="education">
+      <div className="bike-heading">
+        <span>THE ROAD THAT SHAPED ME</span>
+        <h2>
+          My Academic <strong>Journey.</strong>
+        </h2>
+        <p>
+          Every milestone has a story. Take a ride through my educational
+          journey and explore the experiences that brought me here.
+        </p>
       </div>
 
-      <div className="education-list">
-        {education.map((item, index) => (
-          <div className="education-card" key={item.level}>
-            <div className="education-number">
-              0{index + 1}
-            </div>
+      <div className="edu-journey">
+        <div className="edu-road">
+          <div className="edu-road-glow"></div>
+          <div className="edu-road-line"></div>
+          <div className="edu-road-center"></div>
 
-            <div className="education-details">
-              <h3>{item.level}</h3>
-              <h4>{item.course}</h4>
-              <p>{item.institution}</p>
-              <span>{item.duration}</span>
-            </div>
+          {education.map((item, index) => (
+            <button
+              type="button"
+              key={item.level}
+              className={`edu-checkpoint ${
+                activeIndex === index ? "active" : ""
+              }`}
+              style={{
+                "--milestone-x": `${positions[index]}%`,
+                "--milestone-y": `${index * 50}%`
+              }}
+              onClick={() => setActiveIndex(index)}
+              aria-label={`View ${item.level} education`}
+              aria-pressed={activeIndex === index}
+            >
+              <span className="edu-checkpoint-number">
+                {item.location}
+              </span>
+            </button>
+          ))}
 
-            <div className="education-score">
-              {item.score}
-            </div>
+          <div
+            className="edu-bike"
+            style={{
+              "--bike-x": `${positions[activeIndex]}%`,
+              "--bike-y": `${activeIndex * 50}%`
+            }}
+            aria-hidden="true"
+          >
+            🏍️
           </div>
+        </div>
+      </div>
+
+      <div className="edu-road-labels">
+        {education.map((item, index) => (
+          <button
+            type="button"
+            key={item.level}
+            className={`edu-road-label ${
+              activeIndex === index ? "active" : ""
+            }`}
+            onClick={() => setActiveIndex(index)}
+            aria-pressed={activeIndex === index}
+          >
+            <span>{item.duration}</span>
+            <strong>{item.level}</strong>
+            <small>{item.short}</small>
+          </button>
         ))}
+      </div>
+
+      <div className="edu-detail-card" key={activeIndex}>
+        <div className="edu-detail-top">
+          <div>
+            <span className="edu-detail-label">
+              MILESTONE {activeEducation.location}
+            </span>
+            <h3>{activeEducation.level}</h3>
+            <p>{activeEducation.course}</p>
+          </div>
+
+          <div className="edu-score">
+            <span>ACADEMIC SCORE</span>
+            <strong>{activeEducation.score}</strong>
+          </div>
+        </div>
+
+        <div className="edu-detail-divider"></div>
+
+        <div className="edu-detail-bottom">
+          <div>
+            <span>INSTITUTION</span>
+            <strong>{activeEducation.institution}</strong>
+          </div>
+
+          <div>
+            <span>YEAR</span>
+            <strong>{activeEducation.duration}</strong>
+          </div>
+        </div>
+
+        <p className="edu-description">
+          {activeEducation.description}
+        </p>
+
+        <div className="edu-card-controls">
+          <button
+            type="button"
+            onClick={goPrevious}
+            disabled={activeIndex === 0}
+          >
+            ← Previous
+          </button>
+
+          <span>
+            0{activeIndex + 1} / 0{education.length}
+          </span>
+
+          <button
+            type="button"
+            onClick={goNext}
+            disabled={activeIndex === education.length - 1}
+          >
+            Next milestone →
+          </button>
+        </div>
+      </div>
+
+      <div className="edu-finish-message">
+        <span>✦</span>
+        <p>The journey continues. There is always more to learn.</p>
+        <span>✦</span>
       </div>
     </section>
   );
 }
 
+// RESUME
 function Resume() {
   return (
     <section className="resume-section" id="resume">
@@ -255,7 +508,8 @@ function Resume() {
         <span className="resume-label">MY RESUME</span>
 
         <h2>
-          Want to know more <br />
+          Want to know more
+          <br />
           <span>about my journey?</span>
         </h2>
 

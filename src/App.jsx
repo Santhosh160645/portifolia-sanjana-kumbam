@@ -519,9 +519,9 @@ function Resume() {
         </p>
 
         <a
-          href="/Sanjana-Kumbam-Resume.pdf"
+          href="/sanjana_kumbam_resume_2026.pdf"
           className="resume-download"
-          download="Sanjana-Kumbam-Resume.pdf"
+          download="sanjana_kumbam_resume_2026.pdf"
         >
           <span>↓</span>
           Download My Resume
